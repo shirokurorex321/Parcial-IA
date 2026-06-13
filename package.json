@@ -1,0 +1,12 @@
+{
+  "name": "gacha-arcade-studio",
+  "version": "1.0.0",
+  "description": "Plataforma educativa interactiva 3D sobre figuritas coleccionables y máquinas gacha de arcade japonés",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["gacha", "arcade", "3d", "threejs", "educativo"],
+  "author": "Daniel Rosero",
+  "license": "MIT"
+}

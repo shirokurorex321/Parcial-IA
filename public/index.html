@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gacha Arcade Studio — ガチャアーケード</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.1.6/lib/three-vrm.module.min.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Pantalla de carga -->
+  <div id="loader">
+    <div class="loader-capsule">
+      <div class="loader-top"></div>
+      <div class="loader-bottom"></div>
+    </div>
+    <h1 class="loader-title">GACHA ARCADE STUDIO</h1>
+    <p class="loader-sub">ガチャガチャ · Cargando el arcade…</p>
+  </div>
+
+  <header id="topbar">
+    <div class="logo">
+      <span class="logo-jp">ガチャ</span>
+      <span class="logo-txt">GACHA <em>ARCADE</em> STUDIO</span>
+    </div>
+    <nav id="tabs">
+      <button class="tab active" data-mode="explorar">🎁 Explorar</button>
+      <button class="tab" data-mode="jugar">🕹️ Jugar</button>
+      <button class="tab" data-mode="comparar">⚖️ Comparar</button>
+      <button class="tab" data-mode="biblioteca">📦 Biblioteca</button>
+    </nav>
+    <div class="coins">🧸 <span id="catchCount">0</span> atrapados</div>
+  </header>
+
+  <main id="layout">
+    <!-- Lista de figuritas -->
+    <aside id="sidebar">
+      <h2 class="side-title">Colección <span class="side-count">modelos 3D reales</span></h2>
+      <div id="figList"></div>
+    </aside>
+
+    <!-- Visor 3D -->
+    <section id="viewport">
+      <canvas id="canvas3d"></canvas>
+
+      <!-- Selector de máquinas (modo jugar) -->
+      <div id="machineSelect" class="hidden"></div>
+
+      <!-- Spinner de carga de modelo -->
+      <div id="spinner" class="hidden">
+        <div class="sp-ring"></div>
+        <div class="sp-name"></div>
+        <div class="sp-pct"></div>
+      </div>
+
+      <!-- Controles del visor -->
+      <div id="viewerControls">
+        <button id="btnRotar" class="vbtn active" title="Auto-rotación">🔄 Rotar</button>
+        <button id="btnWire" class="vbtn" title="Ver la malla del modelo">🔻 Wireframe</button>
+        <button id="btnCaptura" class="vbtn" title="Tomar captura PNG">📸 Captura</button>
+        <button id="btnGLB" class="vbtn" title="Descargar modelo 3D">⬇️ GLB</button>
+      </div>
+
+      <!-- Controles del juego de garra (modo jugar) -->
+      <div id="gameControls" class="hidden">
+        <div class="dpad">
+          <button class="dpad-btn" data-dir="up" title="Alejar">▲</button>
+          <div class="dpad-mid">
+            <button class="dpad-btn" data-dir="left" title="Izquierda">◀</button>
+            <button class="dpad-btn" data-dir="right" title="Derecha">▶</button>
+          </div>
+          <button class="dpad-btn" data-dir="down" title="Acercar">▼</button>
+        </div>
+        <button id="btnAtrapar">🪝<span>ATRAPAR</span></button>
+        <div class="game-hint">Flechas del teclado para mover · Espacio para bajar la garra</div>
+      </div>
+
+      <!-- Vista comparar: segundo canvas -->
+      <div id="compareWrap" class="hidden">
+        <div class="compare-pane">
+          <canvas id="canvasA"></canvas>
+          <div class="compare-label" id="compareLabelA">—</div>
+        </div>
+        <div class="compare-vs">VS</div>
+        <div class="compare-pane">
+          <canvas id="canvasB"></canvas>
+          <div class="compare-label" id="compareLabelB">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel de información -->
+    <aside id="infoPanel">
+      <div id="infoContent"></div>
+    </aside>
+  </main>
+
+  <!-- Biblioteca (overlay) -->
+  <div id="library" class="hidden">
+    <div class="lib-head">
+      <h2>📦 Biblioteca de modelos</h2>
+      <p>Descarga los objetos 3D en formato GLB o toma capturas PNG de cada figurita.</p>
+    </div>
+    <div id="libGrid"></div>
+  </div>
+
+  <!-- Modal de premio gacha -->
+  <div id="prizeModal" class="hidden">
+    <div class="prize-box">
+      <div class="prize-rays"></div>
+      <div class="prize-head" id="prizeHead">🎉 ¡ATRAPADO! 🎉</div>
+      <div class="prize-emoji" id="prizeEmoji">🎁</div>
+      <div class="prize-rarity" id="prizeRarity">★★★★★</div>
+      <h2 id="prizeName">???</h2>
+      <p id="prizeSerie"></p>
+      <button id="btnVerPremio">✨ Ver figura</button>
+      <button id="btnCerrarPremio">Seguir jugando</button>
+    </div>
+  </div>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast" class="hidden"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

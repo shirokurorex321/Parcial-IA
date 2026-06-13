@@ -1,0 +1,58 @@
+========================================
+  GACHA ARCADE STUDIO — Notas del proyecto
+  Parcial de Daniel Rosero — ITP
+========================================
+
+CÓMO CORRERLO
+-------------
+1. Tener Node.js instalado (nodejs.org)
+2. Abrir la carpeta del proyecto en terminal
+3. Ejecutar:  npm start
+4. Abrir en el navegador:  http://localhost:3000
+   (La primera vez necesita internet: carga Three.js y three-vrm desde CDN)
+
+QUÉ TIENE
+---------
+- 15 MODELOS 3D REALES (anime) en public/assets/models/ (todos optimizados con Draco+WebP):
+    hitem-a/b/c.glb  -> tus 3 modelos de Hitem3d
+    kawaii22.glb     -> avatar VRM con sombreado anime MToon
+    kakeruze.glb, dancer.glb, blackbird.glb -> con animación
+    valkyrie, rei, queen, casual, animegirl2, girl-blender, tako, diorama -> más figuras
+- 4 modos: Explorar, Jugar (garra), Comparar, Biblioteca
+- 3 MÁQUINAS de garra temáticas (Kawaii Hearts, Battle Legends, Yokai & Co.),
+  cada una con su catálogo. Se cambian con el selector de arriba.
+- Minijuego jugable de verdad (flechas/D-pad + botón ATRAPAR, con mira en el piso
+  que se pone VERDE cuando estás centrado). Máquina con joystick, letrero y focos.
+- Iluminación PBR de estudio, ambiente de arcade japonés cálido
+- Descarga de cada figura en GLB o PNG
+
+IMPORTANTE SOBRE LOS MODELOS
+----------------------------
+- Los originales sin optimizar siguen en la carpeta "3D/" (los .glb pesados de Hitem3d).
+- Los de assets/models/ están optimizados con Draco + WebP (de ~80MB a ~3MB c/u).
+- Los NOMBRES de las figuras en public/js/data.js son inventados: renómbralos
+  como quieras (cada figura tiene nombre, serie, descripción, rareza...).
+
+CÓMO AGREGAR MÁS MODELOS
+------------------------
+1. Pon tu archivo .glb (o .vrm) en  public/assets/models/
+2. Si pesa mucho, optimízalo:
+     npx @gltf-transform/cli optimize entrada.glb salida.glb --compress draco --texture-compress webp --texture-size 2048
+3. Agrégalo a la lista FIGURAS en public/js/data.js (copia un bloque existente,
+   cambia id, file, nombre, etc.). Pon  vrm: true  si es .vrm  y  animado: true  si trae animación.
+4. Si sale girado o muy grande, ajusta  tune: { rotY: 0, scale: 1 }  (rotY en radianes).
+
+ESTRUCTURA DE ARCHIVOS
+----------------------
+public/
+  index.html
+  css/style.css
+  js/
+    data.js       <- lista de figuras (modelos reales)
+    loader.js     <- carga GLB/VRM (Draco + WebP + MToon)
+    clawgame.js   <- el minijuego de garra
+    machines.js   <- máquinas gacha decorativas del fondo
+    main.js       <- motor principal
+  assets/models/  <- los .glb / .vrm
+server.js         <- servidor (node, sin dependencias)
+3D/               <- modelos originales pesados de Hitem3d (respaldo)
